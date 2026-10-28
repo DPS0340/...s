@@ -61,6 +61,14 @@ in
       '';
     };
 
+    # CachyOS's claude-desktop links /usr/bin/claude-desktop straight to
+    # Electron, which then starts on Wayland where kime cannot compose Korean.
+    # ~/.local/bin precedes /usr/bin, so Claude's generated launchers use this.
+    home.file.".local/bin/claude-desktop" = {
+      source = ./claude-desktop-launcher.sh;
+      executable = true;
+    };
+
     # Keep host utilities and ~/.local/bin wrappers first. Plasma does not read
     # interactive shell startup files, and it overwrites systemd's initial PATH.
     xdg.configFile = {
