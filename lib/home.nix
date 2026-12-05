@@ -220,7 +220,6 @@ in {
       nerd-fonts.jetbrains-mono
       coreutils-full
       opentofu
-      openssh
       ansible
       fira-code
       zsh
@@ -293,6 +292,9 @@ in {
     ] ++ (if userConfig.system == "x86_64-darwin" || userConfig.system
     == "aarch64-darwin" then [
       # macOS-only packages
+      # Linux uses the distro OpenSSH (10.6+): nixpkgs' 10.5 names ML-DSA keys
+      # ssh-mldsa44-ed25519@openssh.com and cannot read 10.6 post-quantum keys.
+      openssh
       iterm2
       karabiner-elements
     ] else if userConfig.system == "x86_64-linux" || userConfig.system
